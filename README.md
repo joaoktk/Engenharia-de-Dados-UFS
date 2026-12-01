@@ -58,6 +58,48 @@ python setup_db.py
 python main.py
 ```
 
+## Parte 2 — NoSQL (MongoDB Atlas / AWS)
+
+A pasta `parte2_mongo/` mapeia todas as 16 tabelas de `universidade.sql` para **11 coleções** no MongoDB Atlas, com validadores `$jsonSchema`, índices únicos, script de migração (via PostgreSQL ou fallback direto do `universidade.sql`) e aplicação CRUD de terminal para `usuario`, `estudante`, `vinculo` e `curso`.
+
+### Arquivos principais (`parte2_mongo/`)
+
+- `parte2_mongo/MAPEAMENTO.md`: justificativa de embedding vs. referência tabela por tabela, exemplos JSON de cada coleção e estratégia de garantia das restrições.
+- `parte2_mongo/mongo_db.py`: conexão PyMongo via `.env` (`MONGO_URI`, `MONGO_DB`) e formatação JSON.
+- `parte2_mongo/criar_colecoes.py`: cria as 11 coleções com validadores `$jsonSchema` e índices únicos.
+- `parte2_mongo/migrar_postgres_para_mongo.py`: migra os dados do PostgreSQL (via `psycopg2`) para o MongoDB no formato mapeado; aceita fallback direto de `universidade.sql` (`--fonte auto|postgres|sql`).
+- `parte2_mongo/crud_mongo.py`: menu interativo de terminal para CRUD de `usuario`, `estudante`, `vinculo` e `curso`, exibindo o documento afetado e a contagem antes/depois.
+
+### Configuração e execução (Parte 2)
+
+1. Instale/atualize as dependências no ambiente virtual:
+
+```bash
+pip install -r requirements.txt
+```
+
+2. Preencha `MONGO_URI` e `MONGO_DB` no `.env` (na raiz do repositório ou em `parte2_mongo/.env`, usando `.env.example` como modelo).
+
+3. Crie as coleções com `$jsonSchema` e índices únicos:
+
+```bash
+python parte2_mongo/criar_colecoes.py
+```
+
+4. Migre os dados do PostgreSQL para o MongoDB (ou use `--fonte sql` para carregar direto de `universidade.sql`):
+
+```bash
+python parte2_mongo/migrar_postgres_para_mongo.py
+# Ou forçando leitura direta de universidade.sql:
+python parte2_mongo/migrar_postgres_para_mongo.py --fonte sql
+```
+
+5. Execute o menu CRUD no MongoDB:
+
+```bash
+python parte2_mongo/crud_mongo.py
+```
+
 ## Equipe
 
 Trabalho prático desenvolvido sob a orientação do **Prof. Dr. André Britto de Carvalho**.

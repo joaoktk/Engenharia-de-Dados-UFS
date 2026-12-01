@@ -1,5 +1,3 @@
-"""Script para inicializar e popular o banco PostgreSQL a partir de universidade.sql."""
-
 from __future__ import annotations
 
 import re
