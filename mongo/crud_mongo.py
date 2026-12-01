@@ -15,12 +15,6 @@ TURNOS = ("Matutino", "Vespertino", "Noturno", "Turno Indefinido")
 NIVEIS = ("Graduação", "Mestrado", "Doutorado", "Lato")
 STATUS_VINCULO = ("Ativo", "Cancelada", "Formando", "Graduado")
 
-
-# ===========================================================================
-# Exibição padronizada (documento afetado + contagem antes/depois)
-# ===========================================================================
-
-
 def _count_total_vinculos(db: Database) -> int:
     pipeline = [
         {"$project": {"qtd": {"$size": {"$ifNull": ["$vinculos", []]}}}},
@@ -310,12 +304,6 @@ def _parse_enum(options: Sequence[str]) -> Callable[[str], str]:
 def _confirm(msg: str = "Confirma a exclusão? (s/N): ") -> bool:
     return input(msg).strip().lower() in ("s", "sim")
 
-
-# ===========================================================================
-# CRUD 1: usuarios (tabela usuario)
-# ===========================================================================
-
-
 def inserir_usuario(db: Database) -> None:
     print("\n--- Inserir em usuarios ---")
     cpf = _prompt_cpf("CPF (_id, obrigatório, até 13 dígitos)", required=True)
@@ -487,12 +475,6 @@ def deletar_usuario(db: Database) -> None:
     except PyMongoError as exc:
         print_mongo_error(exc)
 
-
-# ===========================================================================
-# CRUD 2: cursos (tabela curso)
-# ===========================================================================
-
-
 def inserir_curso(db: Database) -> None:
     print("\n--- Inserir em cursos ---")
     id_curso = _prompt_int("idCurso (_id, Enter para gerar automaticamente)", required=False, min_val=1)
@@ -637,12 +619,6 @@ def deletar_curso(db: Database) -> None:
         print_crud_summary("DELETE curso", "cursos", before, after, current, extra_lines=extra)
     except PyMongoError as exc:
         print_mongo_error(exc)
-
-
-# ===========================================================================
-# CRUD 3: estudantes (tabela estudante + array vinculos embutido)
-# ===========================================================================
-
 
 def inserir_estudante(db: Database) -> None:
     print("\n--- Inserir em estudantes ---")
@@ -803,12 +779,6 @@ def deletar_estudante(db: Database) -> None:
         print_crud_summary("DELETE estudante", "estudantes", before, after, current, extra_lines=extra)
     except PyMongoError as exc:
         print_mongo_error(exc)
-
-
-# ===========================================================================
-# CRUD 4: vinculos (subdocumentos embutidos em estudantes.vinculos[])
-# ===========================================================================
-
 
 def _show_available_cursos(db: Database) -> None:
     cursos = list(db["cursos"].find({}, {"_id": 1, "nome": 1, "turno": 1}).sort("_id", 1))
@@ -1061,11 +1031,6 @@ def deletar_vinculo(db: Database) -> None:
         )
     except PyMongoError as exc:
         print_mongo_error(exc)
-
-
-# ===========================================================================
-# Menu interativo
-# ===========================================================================
 
 CrudAction = Callable[[Database], None]
 

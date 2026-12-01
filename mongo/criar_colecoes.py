@@ -11,10 +11,6 @@ from pymongo.errors import PyMongoError
 
 from mongo_db import configure_console, get_mongo_database
 
-# ===========================================================================
-# Validadores $jsonSchema (JSON Schema Draft 4 suportado pelo MongoDB)
-# ===========================================================================
-
 COLLECTION_SCHEMAS: dict[str, dict[str, Any]] = {
     "usuarios": {
         "bsonType": "object",
@@ -469,10 +465,6 @@ COLLECTION_SCHEMAS: dict[str, dict[str, Any]] = {
         },
     },
 }
-
-# ===========================================================================
-# Índices únicos e auxiliares por coleção
-# ===========================================================================
 
 COLLECTION_INDEXES: dict[str, list[dict[str, Any]]] = {
     "usuarios": [

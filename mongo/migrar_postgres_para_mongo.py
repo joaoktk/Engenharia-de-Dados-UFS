@@ -20,12 +20,6 @@ SQL_FILE = REPO_ROOT / "universidade.sql"
 
 PG_REQUIRED_ENV = ("DB_HOST", "DB_PORT", "DB_NAME", "DB_USER", "DB_PASSWORD")
 
-
-# ===========================================================================
-# Conversores de tipos para BSON (MongoDB)
-# ===========================================================================
-
-
 def _to_int(val: Any) -> int | None:
     if val is None:
         return None
@@ -90,12 +84,6 @@ def _parse_pg_array_literal(val: Any) -> list[str] | None:
         return items
     return [text]
 
-
-# ===========================================================================
-# Leitura via PostgreSQL (psycopg2)
-# ===========================================================================
-
-
 def load_from_postgres() -> dict[str, list[dict[str, Any]]]:
     """Lê todas as 16 tabelas do schema universidade no PostgreSQL."""
     import psycopg2
@@ -147,11 +135,6 @@ def load_from_postgres() -> dict[str, list[dict[str, Any]]]:
         conn.close()
 
     return data
-
-
-# ===========================================================================
-# Fallback: leitura direta de universidade.sql
-# ===========================================================================
 
 TABLE_COLUMNS: dict[str, tuple[str, ...]] = {
     "usuario": ("cpf", "nome", "data_nascimento", "email", "telefone", "login", "senha"),
@@ -263,12 +246,6 @@ def load_from_sql(sql_path: Path = SQL_FILE) -> dict[str, list[dict[str, Any]]]:
                 dep["chefe"] = chefe
 
     return data
-
-
-# ===========================================================================
-# Transformação Relacional -> Documentos MongoDB
-# ===========================================================================
-
 
 def build_mongo_documents(rel: dict[str, list[dict[str, Any]]]) -> dict[str, list[dict[str, Any]]]:
     """Converte as 16 tabelas relacionais nas 11 coleções mapeadas do MongoDB."""
